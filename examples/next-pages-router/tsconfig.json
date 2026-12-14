@@ -11,7 +11,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "iconcat": [
+      "@iconcat/cli": [
         "../../packages/cli/src/index.ts"
       ],
       "iconcat/runtime": [

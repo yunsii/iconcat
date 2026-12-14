@@ -241,7 +241,7 @@ describe('entry graph extraction', () => {
     await writeFile(
       resolve(cwd, 'src/page.tsx'),
       [
-        'import { defineIconcatIcons } from "iconcat"',
+        'import { defineIconcatIcons } from "@iconcat/cli"',
         'const widgetIcons = defineIconcatIcons([',
         '  "custom-dashboard:sales",',
         '  "mdi-light:chart-line",',
@@ -282,7 +282,7 @@ describe('entry graph extraction', () => {
     await writeFile(
       resolve(cwd, 'src/page.tsx'),
       [
-        'import { defineIconcatIcons } from "iconcat"',
+        'import { defineIconcatIcons } from "@iconcat/cli"',
         'export const eventName = "chat:add-to-chat"',
         'export const allowed = defineIconcatIcons(["mdi-light:home"])',
         'export default function Page() {',

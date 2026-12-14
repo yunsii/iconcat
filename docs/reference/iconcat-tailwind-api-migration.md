@@ -11,7 +11,7 @@ that generated icon CSS from Tailwind class usage. Iconcat keeps that Tailwind
 adapter, but adds a framework-level extraction pipeline:
 
 - `@iconcat/tailwind` owns Tailwind icon CSS generation.
-- `iconcat` owns catalog extraction from framework entries.
+- `@iconcat/cli` (the `iconcat` command) owns catalog extraction from framework entries.
 - `@iconcat/next` and `@iconcat/vite` own production stylesheet installation
   and rendering.
 - `tailwindcss-plugin-iconify` remains a compatibility package that re-exports
@@ -105,10 +105,10 @@ export default {
 Then read that config from `iconcat.config`:
 
 ```ts
+import { defineIconcatConfig } from '@iconcat/cli'
 // iconcat.config.ts
 import { createIconcatCSSArtifact } from '@iconcat/tailwind/catalog-css'
 import { fromTailwindConfigSync } from '@iconcat/tailwind/config'
-import { defineIconcatConfig } from 'iconcat'
 
 const tailwind = fromTailwindConfigSync()
 if (!tailwind.icons) {
@@ -226,15 +226,15 @@ and `defineIconcatIcons()` declarations, then writes a catalog and CSS artifact.
 Install the extractor package used by the build:
 
 ```bash
-pnpm add -D iconcat @iconcat/tailwind
+pnpm add -D @iconcat/cli @iconcat/tailwind
 ```
 
 Create an Iconcat config:
 
 ```ts
+import { defineIconcatConfig } from '@iconcat/cli'
 import { createIconcatCSSArtifact } from '@iconcat/tailwind/catalog-css'
 import { fromTailwindConfigSync } from '@iconcat/tailwind/config'
-import { defineIconcatConfig } from 'iconcat'
 
 const tailwind = fromTailwindConfigSync()
 if (!tailwind.icons) {

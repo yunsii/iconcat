@@ -10,12 +10,12 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
+    "@iconcat/cli": "workspace:*",
     "@iconcat/example-fixtures": "workspace:*",
     "@iconcat/presets": "workspace:*",
     "@iconcat/tailwind": "workspace:*",
     "@iconcat/vite": "workspace:*",
     "@vitejs/plugin-react": "^6.0.3",
-    "iconcat": "workspace:*",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.0",

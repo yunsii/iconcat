@@ -1,6 +1,6 @@
 # Iconcat
 
-[![npm](https://img.shields.io/npm/v/iconcat?color=a1b858&label=iconcat)](https://www.npmjs.com/package/iconcat)
+[![npm](https://img.shields.io/npm/v/@iconcat/cli?color=a1b858&label=%40iconcat%2Fcli)](https://www.npmjs.com/package/@iconcat/cli)
 [![docs](https://img.shields.io/badge/docs-iconcat.vercel.app-blue)](https://iconcat.vercel.app/docs)
 
 Ship only the icon CSS your pages actually use.
@@ -25,7 +25,7 @@ paint on every page.
 
 | Package                                                                      | What it does                                                    |
 | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| [`iconcat`](./packages/cli)                                                  | CLI: `iconcat extract` builds the icon catalog and CSS          |
+| [`@iconcat/cli`](./packages/cli)                                             | CLI: `iconcat extract` builds the icon catalog and CSS          |
 | [`@iconcat/next`](./packages/next)                                           | Next.js integration (Pages Router `_document` head, App Router) |
 | [`@iconcat/vite`](./packages/vite)                                           | Vite plugin and production stylesheet injection                 |
 | [`@iconcat/tailwind`](./packages/tailwind)                                   | Tailwind CSS adapter for icon classes                           |

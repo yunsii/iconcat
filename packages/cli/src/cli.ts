@@ -45,7 +45,7 @@ async function init() {
 
   await writeFile(
     configFile,
-    `import { defineIconcatConfig } from 'iconcat'\n\nexport default defineIconcatConfig({\n  entries: ['src/**/*.{js,jsx,ts,tsx,mdx}'],\n})\n`,
+    `import { defineIconcatConfig } from '@iconcat/cli'\n\nexport default defineIconcatConfig({\n  entries: ['src/**/*.{js,jsx,ts,tsx,mdx}'],\n})\n`,
   )
   logger.info('Created iconcat.config.ts')
 }

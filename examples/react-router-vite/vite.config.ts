@@ -1,10 +1,10 @@
 import process from 'node:process'
 
+import { createEsbuildBundler } from '@iconcat/cli'
 import { reactRouter } from '@iconcat/presets'
 import { createIconcatCSSArtifact } from '@iconcat/tailwind/catalog-css'
 import { createViteIconcatPublicPath, iconcat } from '@iconcat/vite'
 import react from '@vitejs/plugin-react'
-import { createEsbuildBundler } from 'iconcat'
 import { defineConfig } from 'vite'
 
 const base = process.env.VITE_BASE || '/'
