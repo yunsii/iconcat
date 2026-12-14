@@ -1,9 +1,9 @@
 import process from 'node:process'
 
+import { createEsbuildBundler, defineIconcatConfig } from '@iconcat/cli'
 import { createNextIconcatPublicPath } from '@iconcat/next'
 import { createIconcatCSSArtifact } from '@iconcat/tailwind/catalog-css'
 import { fromTailwindConfigSync } from '@iconcat/tailwind/config'
-import { createEsbuildBundler, defineIconcatConfig } from 'iconcat'
 
 const iconcatDir = '.iconcat'
 const iconcatCSSPublicPath = createNextIconcatPublicPath({

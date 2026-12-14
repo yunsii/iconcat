@@ -1,4 +1,4 @@
-# iconcat
+# @iconcat/cli
 
 CLI for Iconcat entry-driven icon catalog extraction.
 

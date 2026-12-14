@@ -1,10 +1,10 @@
 import process from 'node:process'
 
+import { createEsbuildBundler, defineIconcatConfig } from '@iconcat/cli'
 import { createNextIconcatPublicPath } from '@iconcat/next'
 import { nextPages } from '@iconcat/presets'
 import { createIconcatCSSArtifact } from '@iconcat/tailwind/catalog-css'
 import { fromTailwindConfigSync } from '@iconcat/tailwind/config'
-import { createEsbuildBundler, defineIconcatConfig } from 'iconcat'
 
 const isPageMode = process.env.ICONCAT_MODE === 'page'
 const iconcatDir = isPageMode ? '.iconcat/page-mode' : '.iconcat'
