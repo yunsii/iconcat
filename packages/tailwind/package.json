@@ -9,13 +9,13 @@
     "https://opencollective.com/yuns",
     "https://afdian.net/@yunslove"
   ],
-  "homepage": "https://github.com/yunsii/tailwindcss-plugin-iconify#readme",
+  "homepage": "https://iconcat.vercel.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yunsii/tailwindcss-plugin-iconify",
+    "url": "git+https://github.com/yunsii/iconcat.git",
     "directory": "packages/tailwind"
   },
-  "bugs": "https://github.com/yunsii/tailwindcss-plugin-iconify/issues",
+  "bugs": "https://github.com/yunsii/iconcat/issues",
   "keywords": [
     "tailwindcss",
     "tailwindcss-plugin",

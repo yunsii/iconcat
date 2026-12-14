@@ -5,6 +5,18 @@
   "description": "Shared adapter utilities for Iconcat framework integrations.",
   "author": "Yuns <yuns.xie@qq.com>",
   "license": "MIT",
+  "homepage": "https://iconcat.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yunsii/iconcat.git",
+    "directory": "packages/adapter-utils"
+  },
+  "bugs": "https://github.com/yunsii/iconcat/issues",
+  "keywords": [
+    "iconcat",
+    "icons",
+    "css"
+  ],
   "exports": {
     ".": {
       "import": {

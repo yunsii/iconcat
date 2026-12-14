@@ -5,6 +5,20 @@
   "description": "Entry-driven icon catalog extractor for Iconcat.",
   "author": "Yuns <yuns.xie@qq.com>",
   "license": "MIT",
+  "homepage": "https://iconcat.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yunsii/iconcat.git",
+    "directory": "packages/extractor"
+  },
+  "bugs": "https://github.com/yunsii/iconcat/issues",
+  "keywords": [
+    "iconcat",
+    "icons",
+    "iconify",
+    "extractor",
+    "tree-shaking"
+  ],
   "exports": {
     ".": {
       "import": {

@@ -1,4 +1,4 @@
-export const siteGithubUrl = 'https://github.com/yunsii/tailwindcss-plugin-iconify'
+export const siteGithubUrl = 'https://github.com/yunsii/iconcat'
 
 export const siteLinks = [
   {

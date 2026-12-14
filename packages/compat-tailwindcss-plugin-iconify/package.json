@@ -5,12 +5,19 @@
   "description": "Compatibility package for @iconcat/tailwind.",
   "author": "Yuns <yuns.xie@qq.com>",
   "license": "MIT",
-  "homepage": "https://github.com/yunsii/tailwindcss-plugin-iconify#readme",
+  "homepage": "https://github.com/yunsii/iconcat/tree/master/packages/compat-tailwindcss-plugin-iconify#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yunsii/tailwindcss-plugin-iconify",
+    "url": "git+https://github.com/yunsii/iconcat.git",
     "directory": "packages/compat-tailwindcss-plugin-iconify"
   },
+  "bugs": "https://github.com/yunsii/iconcat/issues",
+  "keywords": [
+    "tailwindcss",
+    "tailwindcss-plugin",
+    "iconify",
+    "iconcat"
+  ],
   "exports": {
     ".": {
       "import": {

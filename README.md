@@ -1,70 +1,75 @@
-# tailwindcss-plugin-iconify
+# Iconcat
 
-[![NPM version](https://img.shields.io/npm/v/tailwindcss-plugin-iconify?color=a1b858&label=)](https://www.npmjs.com/package/tailwindcss-plugin-iconify) [![Download monthly](https://img.shields.io/npm/dm/tailwindcss-plugin-iconify.svg)](https://www.npmjs.com/package/tailwindcss-plugin-iconify)
+[![npm](https://img.shields.io/npm/v/iconcat?color=a1b858&label=iconcat)](https://www.npmjs.com/package/iconcat)
+[![docs](https://img.shields.io/badge/docs-iconcat.vercel.app-blue)](https://iconcat.vercel.app/docs)
 
-Use any SVG icon powered by Iconify for Tailwind CSS, easy to use local icons and figma icons in particular.
+Ship only the icon CSS your pages actually use.
 
-## Features
+Iconcat walks your app's dependency graph from framework entries, collects the
+icon classes each entry reaches, and emits hashed icon CSS files split by load
+timing. Icons stay out of your main stylesheet, so they no longer block first
+paint on every page.
 
-- `icons({ static })` - support static icon class export for [individual icon sets](https://iconify.design/docs/icons/json.html)
-- [`local-icon-sets`](./src/extensions/local-icon-sets.ts) extension - easy to load local assets
-  - Support import SVG icons directory by default
-  - Support import [IconifyJSON](https://iconify.design/docs/types/iconify-json.html) path
-- [`figma-icon-sets`](./src/extensions/figma-icon-sets/index.ts) extension - easy to load Figma icons
+- **Entry-driven extraction**: icons are collected from code reachable from
+  `_app`, pages, routes, or any entry you list, not from a global content glob.
+- **Layered output**: a small blocking layer for above-the-fold icons, a
+  layout-only layer that reserves size, and a non-blocking paint layer, so
+  nothing shifts while the paint layer loads.
+- **Framework adapters**: Next.js (Pages Router and App Router) and Vite /
+  React Router render the right `<link>` tags, including a per-request
+  `assetPrefix`.
+- **Any Iconify icon set**, plus local SVG directories, local Iconify JSON and
+  Figma components through the Tailwind adapter.
 
-## Iconcat architecture
+## Packages
 
-See [Iconcat Catalog Extraction Flow](./docs/concepts/iconcat-flow.md) for the
-entry-driven catalog extraction pipeline and the independent hashed icon CSS
-artifact flow.
+| Package                                                                      | What it does                                                    |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| [`iconcat`](./packages/cli)                                                  | CLI: `iconcat extract` builds the icon catalog and CSS          |
+| [`@iconcat/next`](./packages/next)                                           | Next.js integration (Pages Router `_document` head, App Router) |
+| [`@iconcat/vite`](./packages/vite)                                           | Vite plugin and production stylesheet injection                 |
+| [`@iconcat/tailwind`](./packages/tailwind)                                   | Tailwind CSS adapter for icon classes                           |
+| [`@iconcat/extractor`](./packages/extractor)                                 | Entry-driven catalog extractor                                  |
+| [`@iconcat/core`](./packages/core)                                           | Catalog and icon parsing utilities                              |
+| [`@iconcat/presets`](./packages/presets)                                     | Framework entry presets                                         |
+| [`@iconcat/adapter-utils`](./packages/adapter-utils)                         | Shared adapter utilities                                        |
+| [`tailwindcss-plugin-iconify`](./packages/compat-tailwindcss-plugin-iconify) | Compatibility package for existing users                        |
 
-See [Iconcat Legacy Package Migration](./docs/reference/iconcat-tailwind-api-migration.md)
-for moving `tailwindcss-plugin-iconify` projects to the Iconcat package family,
-framework extraction, and the current Tailwind adapter API.
+## Getting started
 
-See [Iconcat Package Build](./docs/reference/package-build.md) for the Rolldown package
-build pipeline and validation commands.
+Docs: **[iconcat.vercel.app/docs](https://iconcat.vercel.app/docs)**
 
-## About Figma icons
+- [Catalog extraction flow](./docs/concepts/iconcat-flow.md)
+- [Next.js Pages Router](./docs/frameworks/next-pages-router.md),
+  [Next.js App Router](./docs/frameworks/next-app-router.md),
+  [React Router with Vite](./docs/frameworks/react-router-vite.md)
+- [Custom icon libraries](./docs/reference/custom-icon-libraries.md)
+- [Performance](./docs/concepts/performance.md)
 
-[TailwindCSS do not support async plugin for now](https://github.com/tailwindlabs/tailwindcss/discussions/7277), so `figma-icon-sets` extension you can not use directly.
+## Coming from `tailwindcss-plugin-iconify`
 
-But this library export related node scripts:
+This repository was previously `tailwindcss-plugin-iconify`. The old package
+keeps working as a compatibility layer over `@iconcat/tailwind`; the
+[migration guide](./docs/reference/iconcat-tailwind-api-migration.md) moves you
+over step by step.
 
-- `importFigmaIconSets` to import [IconSet](https://iconify.design/docs/libraries/tools/icon-set/#iconset-class)s from figma files
-- `writeIconifyJSONs` to write corresponding JSON files and SVG icons preview HTMLs
-- `loadFigmaIconSets` = `importFigmaIconSets` + `writeIconifyJSONs`
+## Development
 
-> [!IMPORTANT]
-> For better git auto merge, you should ignore `icons.json` and `icons.html` for code formatting.
+```bash
+pnpm install
+pnpm run build
+pnpm test
+```
 
-### Icon limitations
-
-ref: [iconify.design/import/figma](https://iconify.design/docs/libraries/tools/import/figma/#limitations)
-
-## Motivation
-
-I want to use _tailwind autocomplete_ for **Iconify** icon sets and support _local icon sets_. related issue: [iconify/iconify#241](https://github.com/iconify/iconify/issues/241)
+Releases use [changesets](https://github.com/changesets/changesets): add one
+with `pnpm changeset`. Merging to `master` opens a release PR; merging that PR
+publishes to npm from GitHub Actions with provenance. See
+[package build](./docs/reference/package-build.md).
 
 ## Credits
 
 - [@egoist/tailwindcss-icons](https://github.com/egoist/tailwindcss-icons)
-- [@iconify/tailwind](https://github.com/iconify/iconify/tree/main/plugins/tailwind?rgh-link-date=2023-08-13T05%3A08%3A09Z)
-
-## Related
-
-- [unplugin-iconify](https://github.com/yunsii/unplugin-iconify) - Unplugin for iconify.
-
-## Build & Publish
-
-- `npm run build`
-- `npx changeset`
-- `npx changeset version`
-- `git commit`
-- `npx changeset publish`
-- `git push --follow-tags`
-
-> [`changeset` prerelease doc](https://github.com/changesets/changesets/blob/main/docs/prereleases.md)
+- [@iconify/tailwind](https://github.com/iconify/iconify/tree/main/plugins/tailwind)
 
 ## License
 

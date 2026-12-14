@@ -5,6 +5,21 @@
   "description": "CLI for Iconcat entry-driven icon catalog extraction.",
   "author": "Yuns <yuns.xie@qq.com>",
   "license": "MIT",
+  "homepage": "https://iconcat.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yunsii/iconcat.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/yunsii/iconcat/issues",
+  "keywords": [
+    "iconcat",
+    "icons",
+    "iconify",
+    "css",
+    "cli",
+    "tailwindcss"
+  ],
   "exports": {
     ".": {
       "import": {
