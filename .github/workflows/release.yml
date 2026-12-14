@@ -47,4 +47,7 @@ jobs:
         env:
           HUSKY: 0
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 临时：npm trusted publishing 不能首发新包，0.1.0 首发用短期 granular token。
+          # 各包配好 trusted publisher 后删掉这一行与仓库 secret NPM_TOKEN，回到纯 OIDC。
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
