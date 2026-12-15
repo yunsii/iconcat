@@ -1,7 +1,7 @@
 {
   "name": "@iconcat/adapter-utils",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared adapter utilities for Iconcat framework integrations.",
   "author": "Yuns <yuns.xie@qq.com>",
   "license": "MIT",

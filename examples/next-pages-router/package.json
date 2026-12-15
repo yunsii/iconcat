@@ -1,7 +1,7 @@
 {
   "name": "@iconcat/example-next-pages-router",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "scripts": {
     "build": "pnpm run extract && pnpm run install-iconcat-css && next build",
